@@ -1,180 +1,854 @@
-<!DOCTYPE HTML>
-<!--
-	Hyperspace by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Matthew Huang GameDev Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Matthew Huang | Portfolio</title>
+	<meta name="description" content="Matthew Huang: Computer Science, Data Science, and Mathematical Sciences student at the University of Michigan. Projects in systems, distributed systems, machine learning, full-stack development, and games." />
+	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+	<style>
+		:root {
+			--bg: #f7f7f4;
+			--surface: #ffffff;
+			--surface-2: #f0f0eb;
+			--ink: #16191d;
+			--ink-2: #4a5059;
+			--ink-3: #737a85;
+			--line: #e2e2dc;
+			--accent: #2f5bd3;
+			--accent-ink: #ffffff;
+			--accent-soft: #e6ecfb;
+			--shadow: 0 1px 2px rgba(16, 20, 28, .05), 0 6px 20px rgba(16, 20, 28, .06);
+			--radius: 14px;
+			--max: 1120px;
+			--c-games: #c2410c;
+			--c-systems: #2f5bd3;
+			--c-distributed: #0f766e;
+			--c-ml: #7c3aed;
+			--c-web: #be185d;
+			--c-algo: #a16207;
+			--c-arch: #475569;
+		}
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--bg: #0f1115;
+				--surface: #171a20;
+				--surface-2: #1e222a;
+				--ink: #eceef1;
+				--ink-2: #b4bac4;
+				--ink-3: #8a919c;
+				--line: #2a2f38;
+				--accent: #7b9bff;
+				--accent-ink: #0f1115;
+				--accent-soft: #1f2840;
+				--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+				--c-games: #fb923c;
+				--c-systems: #7b9bff;
+				--c-distributed: #2dd4bf;
+				--c-ml: #a78bfa;
+				--c-web: #f472b6;
+				--c-algo: #facc15;
+				--c-arch: #94a3b8;
+			}
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--ink);
+			font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+			-webkit-font-smoothing: antialiased;
+		}
+		a { color: var(--accent); text-decoration: none; }
+		a:hover { text-decoration: underline; }
+		.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+		.skip { position: absolute; left: -999px; }
+		.skip:focus { left: 16px; top: 12px; z-index: 100; background: var(--surface); padding: 8px 12px; border-radius: 8px; }
 
-		<!-- Sidebar -->
-			<section id="sidebar">
-				<div class="inner">
-					<nav>
-						<ul>
-							<li><a href="#intro">Welcome</a></li>
-							<li><a href="#one">Play Classic Zelda</a></li>
-							<li><a href="#two">Play Progress Through Death</a></li>
-							<li><a href="#three">Play Lightbound</a></li>
-							<li><a href="#four">Get in touch</a></li>
-						</ul>
-					</nav>
+		/* Nav */
+		header.nav {
+			position: sticky; top: 0; z-index: 50;
+			background: color-mix(in srgb, var(--bg) 85%, transparent);
+			backdrop-filter: saturate(160%) blur(10px);
+			-webkit-backdrop-filter: saturate(160%) blur(10px);
+			border-bottom: 1px solid var(--line);
+		}
+		header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+		.brand { font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+		.brand:hover { text-decoration: none; }
+		.nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+		.nav nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+		.nav ul a { white-space: nowrap; }
+		body { overflow-wrap: anywhere; }
+		.nav ul a { color: var(--ink-2); padding: 6px 10px; border-radius: 8px; font-size: 14.5px; }
+		.nav ul a:hover, .nav ul a.active { color: var(--ink); background: var(--surface-2); text-decoration: none; }
+		@media (max-width: 720px) { .nav ul .hide-sm { display: none; } .wrap { padding: 0 18px; } .stats { gap: 18px 28px; } }
+
+		/* Hero */
+		.hero { padding: 88px 0 56px; }
+		.eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
+		.hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 16px; }
+		.hero .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-2); max-width: 720px; margin: 0 0 28px; }
+		.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+		.btn {
+			display: inline-flex; align-items: center; gap: 8px;
+			padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px;
+			border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+		}
+		.btn:hover { text-decoration: none; border-color: var(--ink-3); }
+		.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+		.btn.primary:hover { filter: brightness(1.08); }
+		.stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+		.stat b { display: block; font-size: 26px; letter-spacing: -.02em; }
+		.stat span { color: var(--ink-3); font-size: 14px; }
+
+		/* Sections */
+		section.block { padding: 56px 0; }
+		.section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+		.section-head h2 { font-size: 30px; letter-spacing: -.02em; margin: 0; }
+		.section-head p { color: var(--ink-2); margin: 4px 0 0; }
+
+		/* Featured */
+		.featured { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+		.feat {
+			background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+			box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+		}
+		.feat .media { aspect-ratio: 16 / 9; background: var(--surface-2); position: relative; overflow: hidden; }
+		.feat .media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+		.feat:hover .media img { transform: scale(1.03); }
+		.feat .media.icon { display: grid; place-items: center; font-size: 44px; color: #fff; }
+		.feat .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+		.feat h3 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+		.feat .summary { margin: 0; color: var(--ink-2); }
+		.feat .spacer { flex: 1; }
+
+		/* Filters */
+		.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+		.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+		.chip {
+			font: inherit; font-size: 14px; cursor: pointer;
+			padding: 6px 12px; border-radius: 999px;
+			border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+		}
+		.chip:hover { border-color: var(--ink-3); color: var(--ink); }
+		.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+		.chip .n { opacity: .6; margin-left: 4px; font-variant-numeric: tabular-nums; }
+		.search {
+			font: inherit; font-size: 14px; padding: 8px 12px 8px 34px; border-radius: 10px; width: 240px; max-width: 100%;
+			border: 1px solid var(--line); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center;
+			color: var(--ink);
+		}
+		.search:focus, .chip:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+		.count { color: var(--ink-3); font-size: 14px; margin: -8px 0 16px; }
+
+		/* Project cards */
+		.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+		.card {
+			background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+			padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px;
+			border-top: 3px solid var(--cat, var(--line));
+			transition: box-shadow .2s ease, transform .2s ease;
+		}
+		.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+		.card h3 { margin: 0; font-size: 17px; line-height: 1.35; letter-spacing: -.005em; }
+		.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--ink-3); font-size: 13.5px; }
+		.meta i { margin-right: 4px; opacity: .8; }
+		.card .summary { margin: 0; color: var(--ink-2); font-size: 15px; }
+		.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+		.tags li { font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); }
+		.cats { display: flex; flex-wrap: wrap; gap: 6px; }
+		.cat { font-size: 12px; font-weight: 600; color: var(--cat); }
+		details { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: auto; }
+		summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); list-style: none; }
+		summary::-webkit-details-marker { display: none; }
+		summary::before { content: "\25B8"; display: inline-block; margin-right: 6px; transition: transform .15s; }
+		details[open] summary::before { transform: rotate(90deg); }
+		details ul { margin: 8px 0 4px; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+		details li { margin: 3px 0; }
+		.links { display: flex; flex-wrap: wrap; gap: 8px; }
+		.links a { font-size: 14px; font-weight: 600; }
+		.empty { color: var(--ink-3); padding: 24px 0; }
+		.note { color: var(--ink-3); font-size: 14px; margin-top: 20px; }
+
+		/* Experience */
+		.timeline { display: grid; gap: 16px; }
+		.job { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; display: grid; grid-template-columns: 180px 1fr; gap: 8px 24px; }
+		.job .when { color: var(--ink-3); font-size: 14px; }
+		.job h3 { margin: 0; font-size: 18px; }
+		.job .org { color: var(--ink-2); margin: 2px 0 8px; }
+		.job ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+		@media (max-width: 640px) { .job { grid-template-columns: 1fr; } }
+
+		/* Skills + coursework */
+		.two-col { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+		.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+		.panel h3 { margin: 0 0 12px; font-size: 18px; }
+		.panel h4 { margin: 14px 0 6px; font-size: 13px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+		.panel h4:first-of-type { margin-top: 0; }
+		.courses { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+		.courses li { display: flex; gap: 10px; font-size: 15px; }
+		.courses .num { color: var(--ink-3); min-width: 82px; font-variant-numeric: tabular-nums; }
+
+		/* Contact / footer */
+		.contact { text-align: center; padding: 72px 0; }
+		.contact h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.02em; }
+		.contact p { color: var(--ink-2); margin: 0 0 24px; }
+		.contact .actions { justify-content: center; }
+		footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--ink-3); font-size: 14px; }
+		footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			.card, .feat .media img { transition: none; }
+		}
+	</style>
+</head>
+<body>
+	<a class="skip" href="#projects">Skip to projects</a>
+
+	<header class="nav">
+		<div class="wrap">
+			<a class="brand" href="#top">Matthew Huang</a>
+			<nav aria-label="Sections">
+				<ul>
+					<li><a href="#featured">Featured</a></li>
+					<li><a href="#projects">Projects</a></li>
+					<li class="hide-sm"><a href="#experience">Experience</a></li>
+					<li class="hide-sm"><a href="#skills">Skills</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="top">
+		<!-- Hero -->
+		<section class="hero">
+			<div class="wrap">
+				<p class="eyebrow">University of Michigan</p>
+				<h1>Matthew Huang</h1>
+				<p class="lede">Computer Science, Data Science, and Mathematical Sciences student. I build systems software, distributed services, machine learning models, full-stack apps, and games.</p>
+				<div class="actions">
+					<a class="btn primary" href="#projects"><i class="fas fa-th-large"></i> Browse projects</a>
+					<a class="btn" href="mailto:huangmat@umich.edu"><i class="fas fa-envelope"></i> Email</a>
+					<a class="btn" href="https://greasy-fries.itch.io/"><i class="fab fa-itch-io"></i> Games on itch.io</a>
+					<!-- Add when ready:
+					<a class="btn" href="resume.pdf"><i class="fas fa-file-alt"></i> Resume</a>
+					<a class="btn" href="https://github.com/YOUR-USERNAME"><i class="fab fa-github"></i> GitHub</a>
+					<a class="btn" href="https://www.linkedin.com/in/YOUR-PROFILE"><i class="fab fa-linkedin"></i> LinkedIn</a>
+					-->
 				</div>
-			</section>
-
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				<!-- Intro -->
-					<section id="intro" class="wrapper style1 fullscreen fade-up">
-						<div class="inner">
-							<h1>Matthew Huang's Portfolio</h1>
-							<p>Computer Science, Data Science, and Mathematical Sciences student at University of Michigan</p>
-						</div>
-					</section>
-
-				<!-- One -->
-					<section id="one" class="wrapper style2 spotlights">
-						<section>
-							<a href="#" class="image"><img src="images/Zelda_MP.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Classic Zelda Recreation - Unity; C#</h2>
-									<p>Team project to recreate the first dungeon of The Legend of Zelda (1986). I created the weapons (sword, arrow, boomerang, and bomb)
-									, the management of the player such as health and damage, player and enemy knockbacks, and room controlling (freezing and spawning enemies).
-									Included in the game is a custom level with a custom weapon. Press '4' (non number pad) to play the custom level!</p>
-									<ul class="actions">
-										<li><a href="https://greasy-fries.itch.io/classic-zelda-recreation" class="button">Click here to download the game from itch.io!</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-				<!-- Two -->
-					<section id="two" class="wrapper style2 spotlights death-spotlight">
-						<section>
-							<a href="#" class="image"><img src="images/Progress_Through_Death.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Progress Through Death - Unity; C#</h2>
-									<p>Individual project made over two weeks. In this game, death is not the end! The corpses of your past may help you reach
-									the goal! Progress through each level to reach the victory screen! Alternatively, each challenge level leads to the victory
-									screen!</p>
-									<ul class="actions">
-										<li><a href="https://greasy-fries.itch.io/progress-through-death" class="button">Click here to play the game on itch.io!</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-				<!-- Three -->
-					<section id="three" class="wrapper style2 spotlights lightbound-spotlight">
-						<section>
-							<a href="#" class="image"><img src="images/Lightbound_Title.png" alt="" data-position="center center" /></a>
-							<div class="content">
-								<div class="inner">
-									<h2>Lightbound - Unity; C#</h2>
-									<p>Original group project metroidvania style game. You are a living flame that must relight the tower in a snowy terrain.
-									Explore the world and find new abilities like double jump, blink, and simmer. However, every movement and ability has
-									a cost, so don't let your flame run out!</p>
-									<p>I was responsible for meltable objects, incorporating audio into the game, fire switches, sprites, level design, 
-										double jump, tutorial immunity, vignette, and bugs.</p>
-									<ul class="actions">
-										<li><a href="https://greasy-fries.itch.io/lightbound" class="button">Click here to download the game on itch.io!</a></li>
-									</ul>
-								</div>
-							</div>
-						</section>
-					</section>
-
-				<!-- Four -->
-					<section id="four" class="wrapper style1 fade-up">
-						<div class="inner">
-							<h2>Get in touch</h2>
-							<p>Email: huangmat@umich.edu</p>
-							<!-- <div class="split style1">
-								<section>
-									<form method="post" action="#">
-										<div class="fields">
-											<div class="field half">
-												<label for="name">Name</label>
-												<input type="text" name="name" id="name" />
-											</div>
-											<div class="field half">
-												<label for="email">Email</label>
-												<input type="text" name="email" id="email" />
-											</div>
-											<div class="field">
-												<label for="message">Message</label>
-												<textarea name="message" id="message" rows="5"></textarea>
-											</div>
-										</div>
-										<ul class="actions">
-											<li><a href="" class="button submit">Send Message</a></li>
-										</ul>
-									</form>
-								</section>
-								<section>
-									<ul class="contact">
-										<li>
-											<h3>Address</h3>
-											<span>12345 Somewhere Road #654<br />
-											Nashville, TN 00000-0000<br />
-											USA</span>
-										</li>
-										<li>
-											<h3>Email</h3>
-											<a href="#">user@untitled.tld</a>
-										</li>
-										<li>
-											<h3>Phone</h3>
-											<span>(000) 000-0000</span>
-										</li>
-										<li>
-											<h3>Social</h3>
-											<ul class="icons">
-												<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-												<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-												<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-												<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-												<li><a href="#" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-											</ul>
-										</li>
-									</ul>
-								</section>
-							</div>
-						</div> -->
-					</section>
-
+				<div class="stats" id="stats" aria-label="Portfolio at a glance"></div>
 			</div>
+		</section>
 
-		<!-- Footer -->
-			<footer id="footer" class="wrapper style1-alt">
-				<div class="inner">
-					<ul class="menu">
-						<!-- <li>&copy; Untitled. All rights reserved.</li> -->
-						<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-					</ul>
+		<!-- Featured -->
+		<section class="block" id="featured">
+			<div class="wrap">
+				<div class="section-head">
+					<div>
+						<h2>Featured work</h2>
+						<p>Playable games and my largest recent projects.</p>
+					</div>
 				</div>
-			</footer>
+				<div class="featured" id="featured-grid"></div>
+			</div>
+		</section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+		<!-- All projects -->
+		<section class="block" id="projects">
+			<div class="wrap">
+				<div class="section-head">
+					<div>
+						<h2>All projects</h2>
+						<p>Filter by area or search by language, tool, or topic.</p>
+					</div>
+				</div>
+				<div class="toolbar">
+					<div class="chips" id="chips" role="group" aria-label="Filter projects by area"></div>
+					<input class="search" id="search" type="search" placeholder="Search (e.g. Go, Paxos, PyTorch)" aria-label="Search projects" />
+				</div>
+				<p class="count" id="count" aria-live="polite"></p>
+				<div class="grid" id="grid"></div>
+				<noscript><p class="empty">Turn on JavaScript to see the project list.</p></noscript>
+				<p class="note"><i class="fas fa-lock"></i> Source code for University of Michigan course projects stays private under course policy. I'm happy to walk through any of it in an interview.</p>
+			</div>
+		</section>
 
-	</body>
+		<!-- Experience -->
+		<section class="block" id="experience">
+			<div class="wrap">
+				<div class="section-head"><div><h2>Experience</h2></div></div>
+				<div class="timeline">
+					<article class="job">
+						<div class="when">Sep 2023 – Present</div>
+						<div>
+							<h3>Software Developer and Researcher</h3>
+							<p class="org">University of Michigan Geomicrobiology Lab · Ann Arbor, MI</p>
+							<ul>
+								<li>Built an R data pipeline that automates analysis of biological samples, improving processing efficiency by 20%.</li>
+								<li>Cleaned and validated over 400,000 biological data entries.</li>
+								<li>Developed and optimized algorithms that extract high-quality data from biological reads; versioned with Git and GitHub.</li>
+							</ul>
+						</div>
+					</article>
+					<article class="job">
+						<div class="when">Jun 2022 – Aug 2022</div>
+						<div>
+							<h3>Software Development Intern</h3>
+							<p class="org">Blue Sky Analytics · San Jose, CA · Climate Data Hub team</p>
+							<ul>
+								<li>Deployed Python algorithms that extract environmental and climate information from large unstructured datasets, improving parsing efficiency by 15%.</li>
+								<li>Built and annotated training datasets for machine learning model development.</li>
+							</ul>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- Skills + coursework -->
+		<section class="block" id="skills">
+			<div class="wrap">
+				<div class="section-head"><div><h2>Skills and coursework</h2></div></div>
+				<div class="two-col">
+					<div class="panel">
+						<h3>Skills</h3>
+						<h4>Languages</h4>
+						<ul class="tags"><li>C++</li><li>Python</li><li>Go</li><li>C</li><li>C#</li><li>TypeScript</li><li>Java</li><li>R</li><li>SQL</li><li>HTML</li></ul>
+						<h4>Frameworks and libraries</h4>
+						<ul class="tags"><li>PyTorch</li><li>Unity</li><li>Vue.js</li><li>Node.js</li><li>Kysely</li><li>Vitest</li></ul>
+						<h4>Tools</h4>
+						<ul class="tags"><li>Git</li><li>GitHub</li><li>Linux</li><li>Claude Code</li></ul>
+						<h4>Concepts</h4>
+						<ul class="tags"><li>Data structures and algorithms</li><li>Concurrency and synchronization</li><li>Distributed consensus (Paxos)</li><li>Machine learning (CNNs, transfer learning, ViTs)</li><li>Computer vision</li><li>Data pipelines and validation</li><li>Authentication</li><li>Real-time multiplayer</li><li>Monte Carlo simulation</li><li>Testing and debugging</li><li>Agile (Scrum)</li></ul>
+					</div>
+					<div class="panel">
+						<h3>Relevant coursework</h3>
+						<h4>Computer science</h4>
+						<ul class="courses">
+							<li><span class="num">EECS 491</span>Distributed Systems</li>
+							<li><span class="num">EECS 482</span>Operating Systems</li>
+							<li><span class="num">EECS 445</span>Machine Learning</li>
+							<li><span class="num"></span>Computer Vision</li>
+							<li><span class="num"></span>Game Development</li>
+							<li><span class="num">EECS 498</span>Advanced Programming and Principles of Software Design</li>
+							<li><span class="num">EECS 484</span>Databases</li>
+							<li><span class="num">EECS 388</span>Computer Security</li>
+							<li><span class="num">EECS 376</span>Foundations of Computer Science</li>
+							<li><span class="num">EECS 370</span>Computer Organization</li>
+							<li><span class="num">EECS 281</span>Data Structures and Algorithms</li>
+							<li><span class="num">EECS 280</span>Programming and Data Structures</li>
+							<li><span class="num">EECS 203</span>Discrete Math</li>
+						</ul>
+						<h4>Math and statistics</h4>
+						<ul class="courses">
+							<li><span class="num">MATH 561</span>Linear Programming</li>
+							<li><span class="num">MATH 490</span>Topology</li>
+							<li><span class="num">MATH 425</span>Probability</li>
+							<li><span class="num">MATH 412</span>Modern Algebra</li>
+							<li><span class="num">MATH 351</span>Principles of Analysis</li>
+							<li><span class="num">MATH 316</span>Differential Equations</li>
+							<li><span class="num"></span>Linear Algebra</li>
+							<li><span class="num">STATS 426</span>Theoretical Statistics</li>
+							<li><span class="num">STATS 413</span>Applied Regression Analysis</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact -->
+		<section class="contact" id="contact">
+			<div class="wrap">
+				<h2>Get in touch</h2>
+				<p>Open to software engineering, machine learning, and game development roles.</p>
+				<div class="actions">
+					<a class="btn primary" href="mailto:huangmat@umich.edu"><i class="fas fa-envelope"></i> huangmat@umich.edu</a>
+					<a class="btn" href="https://greasy-fries.itch.io/"><i class="fab fa-itch-io"></i> itch.io</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<span>&copy; <span id="year"></span> Matthew Huang</span>
+			<a href="#top">Back to top <i class="fas fa-arrow-up"></i></a>
+		</div>
+	</footer>
+
+	<script>
+	/*
+	 * Project data. To add a project, add one object to this list.
+	 *   cats:     any of games, systems, distributed, ml, web, algo, arch
+	 *   featured: true puts it in the Featured section (img optional)
+	 *   order:    sort key, newest first (YYYYMM of the end date)
+	 */
+	const CATS = {
+		games:       { label: "Games",                    icon: "fa-gamepad",        color: "var(--c-games)" },
+		systems:     { label: "Systems and OS",           icon: "fa-microchip",      color: "var(--c-systems)" },
+		distributed: { label: "Distributed Systems",      icon: "fa-network-wired",  color: "var(--c-distributed)" },
+		ml:          { label: "AI and ML",                icon: "fa-brain",          color: "var(--c-ml)" },
+		web:         { label: "Full-Stack and Web",       icon: "fa-layer-group",    color: "var(--c-web)" },
+		algo:        { label: "Algorithms and Data Structures", icon: "fa-project-diagram", color: "var(--c-algo)" },
+		arch:        { label: "Computer Architecture",    icon: "fa-memory",         color: "var(--c-arch)" }
+	};
+
+	const PROJECTS = [
+		// ---------- Games ----------
+		{
+			title: "Lightbound", featured: true, order: 202612,
+			course: "Game Development course", term: "Fall 2026", team: "Team of 4",
+			cats: ["games"], img: "images/Lightbound_Title.png",
+			summary: "An original metroidvania: you are a living flame relighting a tower in a snowy world. Every move and ability (double jump, blink, simmer) costs flame, so don't run out.",
+			built: [
+				"Meltable objects and fire switches",
+				"Double jump, tutorial immunity, and the low-flame vignette",
+				"Audio integration, sprites, and level design",
+				"Bug fixing across the team's systems; the team worked in Scrum sprints"
+			],
+			tags: ["Unity", "C#", "Scrum"],
+			links: [{ label: "Download on itch.io", href: "https://greasy-fries.itch.io/lightbound", icon: "fab fa-itch-io" }]
+		},
+		{
+			title: "Progress Through Death", featured: true, order: 202610,
+			course: "Game Development course", term: "Fall 2026", team: "Solo",
+			cats: ["games"], img: "images/Progress_Through_Death.png",
+			summary: "A puzzle platformer where death is not the end: the corpses you leave behind stay in the level, and you use them to reach the goal. Built solo in two weeks.",
+			built: [
+				"Designed and built the whole game in two weeks",
+				"Corpse persistence as the core mechanic that later levels are built around",
+				"Main level path plus challenge levels that each lead to the victory screen"
+			],
+			tags: ["Unity", "C#"],
+			links: [{ label: "Play on itch.io", href: "https://greasy-fries.itch.io/progress-through-death", icon: "fab fa-itch-io" }]
+		},
+		{
+			title: "Classic Zelda Dungeon Recreation", featured: true, order: 202610,
+			course: "Game Development course", term: "Fall 2026", team: "Team of 2",
+			cats: ["games"], img: "images/Zelda_MP.png",
+			summary: "A recreation of the first dungeon of The Legend of Zelda (1986), plus a custom level with a custom weapon (press 4 on the number row to play it).",
+			built: [
+				"Four weapons (sword, boomerang, bombs, arrows), each with its own movement, collision, and damage logic",
+				"Player health, damage, and knockback for the player and enemies",
+				"Enemy movement and spawning, and room control that freezes and spawns enemies",
+				"Pushable-block mechanics"
+			],
+			tags: ["Unity", "C#"],
+			links: [{ label: "Download on itch.io", href: "https://greasy-fries.itch.io/classic-zelda-recreation", icon: "fab fa-itch-io" }]
+		},
+
+		// ---------- Featured non-games ----------
+		{
+			title: "Fantasy Draft Assistant", featured: true, order: 202608,
+			course: "Personal project", term: "Summer 2026", team: "Solo",
+			cats: ["web", "ml"],
+			summary: "A full-stack tool that recommends picks live during a fantasy draft. I wrote the product spec and directed AI-assisted development with Claude Code.",
+			built: [
+				"Product spec broken into 10+ milestones: data modeling, recommendation engine, Monte Carlo simulation, and UI",
+				"Test gate: no milestone was accepted until every test passed",
+				"250+ automated Vitest tests across the backend and frontend",
+				"Fixed Python packaging (apt/venv) failures and a Node.js version break in the build tooling"
+			],
+			tags: ["TypeScript", "Python", "Vitest", "Claude Code", "Monte Carlo"]
+		},
+		{
+			title: "Multiplayer Puzzle Platform", featured: true, order: 202604,
+			course: "EECS 498 · Software Design", term: "Winter 2026", team: "Team of 3",
+			cats: ["web"],
+			summary: "An online multiplayer puzzle platform (Sudoku, Minesweeper, Spelling Bee) with accounts, saved games, and a Vue.js interface that grew out of a command-line prototype.",
+			built: [
+				"Backend with database integration for player authentication and real-time game autosave",
+				"Owned the Spelling Bee puzzle: config, action parsing, hints, and observer updates",
+				"Database schema for saved games and login; Zod schemas for the tRPC API",
+				"Helped move the CLI prototype to a reactive Vue.js GUI with real-time multiplayer"
+			],
+			tags: ["TypeScript", "Vue.js", "tRPC", "Zod", "Kysely", "SQLite", "Vitest"]
+		},
+		{
+			title: "Stereoscopic View Synthesis and Restoration", featured: true, order: 202512,
+			course: "Computer Vision course", term: "Fall 2025", team: "",
+			cats: ["ml"],
+			summary: "Generates new viewing angles from historical stereo photographs, adapting methods from research (arXiv:1908.07732).",
+			built: [
+				"SIFT-based image rectification",
+				"Depth maps with StereoSGBM",
+				"Forward warping with Fast Marching Method inpainting to fill holes",
+				"Adaptive fallback that adjusts hyperparameters to resolve complex occlusions"
+			],
+			tags: ["Python", "PyTorch", "Computer vision"]
+		},
+
+		// ---------- EECS 491 Distributed Systems ----------
+		{
+			title: "Sharded Key-Value Store", order: 202612,
+			course: "EECS 491 · Distributed Systems", term: "Fall 2026", team: "Solo",
+			cats: ["distributed"],
+			summary: "A key-value store that splits keys into shards across replica groups and moves shards when groups join or leave.",
+			built: [
+				"Shard directory (Join, Leave, Move, Query) replicated with Paxos, keeping every configuration",
+				"Rebalancing shards across groups",
+				"Shard migration one configuration at a time; moves are safe to repeat and can finish work a failed replica left behind",
+				"Servers that serve only the shards they own in the current configuration"
+			],
+			tags: ["Go", "RPC", "Paxos", "Sharding"]
+		},
+		{
+			title: "Paxos Replicated Key-Value Store", order: 202611,
+			course: "EECS 491 · Distributed Systems", term: "Fall 2026", team: "Solo",
+			cats: ["distributed"],
+			summary: "A key-value store replicated with the Paxos consensus protocol, so it keeps working when some servers fail.",
+			built: [
+				"Paxos library (prepare, accept, decide) running many instances at once, one proposer goroutine per instance",
+				"Replicated state machine that applies the agreed log in order",
+				"Duplicate detection at apply time, so every replica makes the same decision"
+			],
+			tags: ["Go", "RPC", "Paxos", "Consensus"]
+		},
+		{
+			title: "Primary/Backup Replicated Key-Value Service", order: 202610,
+			course: "EECS 491 · Distributed Systems", term: "Fall 2026", team: "Solo",
+			cats: ["distributed"],
+			summary: "A fault-tolerant key-value service that keeps a backup in sync and fails over when the primary dies.",
+			built: [
+				"View service that tracks primary, backup, and idle servers from pings and advances views only after the primary acknowledges",
+				"Primary forwards every operation to the backup before replying, so operations are linearizable",
+				"State transfer to new backups and retries when the backup call fails",
+				"Each server's state owned by one goroutine that runs work sent over a channel"
+			],
+			tags: ["Go", "RPC", "Replication", "Linearizability"]
+		},
+		{
+			title: "Key-Value Store Server", order: 202609,
+			course: "EECS 491 · Distributed Systems", term: "Fall 2026", team: "Solo",
+			cats: ["distributed"],
+			summary: "A key-value server that handles Get, Put, and Append calls from many clients and applies each request exactly once.",
+			built: [
+				"Goroutines that each own one map and talk over channels instead of sharing locks",
+				"Per-client sequence numbers that drop duplicate requests",
+				"Shutdown design that stops every goroutine"
+			],
+			tags: ["Go", "RPC", "Goroutines", "Channels"]
+		},
+
+		// ---------- EECS 482 Operating Systems ----------
+		{
+			title: "Multithreaded Network File Server", order: 202504,
+			course: "EECS 482 · Operating Systems", term: "Winter 2025", team: "Team of 2",
+			cats: ["systems"],
+			summary: "A multithreaded file server that lets many clients create, read, write, and delete files on a shared disk over the network.",
+			built: [
+				"Socket server that handles each client request on its own thread",
+				"Strict request parsing and validation (usernames, path lengths, block numbers)",
+				"Inode-based file system with directory-entry blocks and a free-block queue",
+				"Reader/writer locks on each inode, with hand-over-hand locking while walking paths"
+			],
+			tags: ["C++", "Boost", "POSIX sockets", "Concurrency"]
+		},
+		{
+			title: "Virtual Memory Pager", order: 202503,
+			course: "EECS 482 · Operating Systems", term: "Winter 2025", team: "Team of 2",
+			cats: ["systems"],
+			summary: "An external pager that gives processes virtual memory: it handles page faults, evicts pages, and supports fork.",
+			built: [
+				"Swap-backed and file-backed pages, with file-backed pages shared between processes",
+				"Clock eviction using reference and dirty bits",
+				"Copy-on-write after fork and a shared zero page",
+				"Swap reserved up front so faults never run out of swap; 24 test programs"
+			],
+			tags: ["C++", "Virtual memory", "Paging"]
+		},
+		{
+			title: "Thread Library", order: 202502,
+			course: "EECS 482 · Operating Systems", term: "Winter 2025", team: "Team of 2",
+			cats: ["systems"],
+			summary: "A user-level C++ thread library with its own scheduler, mutexes, and condition variables.",
+			built: [
+				"Context creation and switching with makecontext and swapcontext (yield, join)",
+				"Mutexes and condition variables with a FIFO ready queue",
+				"Timer-interrupt preemption with interrupt guards; the CPU suspends when no thread is ready",
+				"13 test programs"
+			],
+			tags: ["C++", "Threads", "Synchronization"]
+		},
+		{
+			title: "Pizza Delivery Concurrency Simulation", order: 202501,
+			course: "EECS 482 · Operating Systems", term: "Winter 2025", team: "Solo",
+			cats: ["systems"],
+			summary: "A multithreaded program that matches waiting customers with the nearest pizza drivers, with each driver and customer on its own thread.",
+			built: [
+				"One mutex and three condition variables coordinating the match, arrive, and pay stages",
+				"Matching that pairs a driver and customer only when each is the other's closest",
+				"Redesigned partway through to fix matching bugs"
+			],
+			tags: ["C++", "Mutexes", "Condition variables"]
+		},
+
+		// ---------- EECS 445 Machine Learning ----------
+		{
+			title: "Dog Breed Image Classifier", order: 202503,
+			course: "EECS 445 · Machine Learning", term: "Winter 2025", team: "Solo",
+			cats: ["ml"],
+			summary: "Image classifiers for dog breeds: a CNN trained on 8 source breeds and transferred to a 2-breed task, compared against a Vision Transformer.",
+			built: [
+				"Transfer learning with 0 to 3 frozen convolutional layers",
+				"Vision Transformer from scratch (patch embedding, multi-head attention)",
+				"Regularization with dropout, weight decay, and early stopping",
+				"Evaluation with AUROC and confusion matrices"
+			],
+			tags: ["Python", "PyTorch", "CNN", "ViT", "Transfer learning"]
+		},
+		{
+			title: "ICU Mortality Prediction", order: 202502,
+			course: "EECS 445 · Machine Learning", term: "Winter 2025", team: "Solo",
+			cats: ["ml"],
+			summary: "Predicts whether an ICU patient will die in the hospital from their first 48 hours of records, trained on 10,000 patients.",
+			built: [
+				"Features from patient time series: static values, per-window maximums and medians, one-hot ICU type",
+				"Mean and KNN imputation with min-max normalization",
+				"Hyperparameter search with stratified k-fold cross-validation over L1/L2 logistic regression and RBF-kernel SVMs",
+				"Class weighting for the rare positive class; scored on accuracy, precision, F1, AUROC, sensitivity, and specificity"
+			],
+			tags: ["Python", "scikit-learn", "pandas", "NumPy"]
+		},
+
+		// ---------- EECS 370 Computer Organization ----------
+		{
+			title: "Cache Simulator", order: 202411,
+			course: "EECS 370 · Computer Organization", term: "Fall 2024", team: "Solo",
+			cats: ["arch"],
+			summary: "A configurable cache simulator attached to an LC-2K processor simulator, logging every block moved between processor, cache, and memory.",
+			built: [
+				"Set-associative cache with configurable block size, sets, and associativity",
+				"LRU replacement; write-back with dirty bits and write-allocate",
+				"Hooked into my own instruction simulator for every fetch, load, and store"
+			],
+			tags: ["C", "Caches"]
+		},
+		{
+			title: "Pipelined Processor Simulator", order: 202411,
+			course: "EECS 370 · Computer Organization", term: "Fall 2024", team: "Solo",
+			cats: ["arch"],
+			summary: "A cycle-by-cycle simulator of a five-stage pipelined processor.",
+			built: [
+				"IF, ID, EX, MEM, and WB stages with pipeline registers",
+				"Data forwarding from the EX/MEM, MEM/WB, and WB/END registers",
+				"One-cycle stall for load-use hazards, plus branch handling"
+			],
+			tags: ["C", "Pipelining"]
+		},
+		{
+			title: "LC-2K Object Files and Linker", order: 202410,
+			course: "EECS 370 · Computer Organization", term: "Fall 2024", team: "Solo",
+			cats: ["arch"],
+			summary: "Extends an assembler to produce object files and adds a linker that combines them into one program.",
+			built: [
+				"Object files with symbol and relocation tables, telling global labels from local ones",
+				"Linker that merges up to six object files, resolves global symbols, and relocates addresses",
+				"Recursive function in assembly using a stack and jalr calls"
+			],
+			tags: ["C", "Assembly", "Linking"]
+		},
+		{
+			title: "LC-2K Assembler and Simulator", order: 202409,
+			course: "EECS 370 · Computer Organization", term: "Fall 2024", team: "Solo",
+			cats: ["arch"],
+			summary: "A two-pass assembler and instruction-level simulator for LC-2K, a small teaching instruction set.",
+			built: [
+				"Label resolution, every opcode and .fill, and error checks for offsets and duplicate labels",
+				"Simulator that fetches, decodes, and runs machine code",
+				"Multiplication program written in assembly using shifts and nor"
+			],
+			tags: ["C", "Assembly"]
+		},
+
+		// ---------- EECS 281 Data Structures and Algorithms ----------
+		{
+			title: "Drone Delivery Route Planner", order: 202404,
+			course: "EECS 281 · Data Structures and Algorithms", term: "Winter 2024", team: "Solo",
+			cats: ["algo"],
+			summary: "Plans drone delivery routes: a minimum spanning tree with restricted regions, a fast approximate tour, and an optimal traveling-salesperson tour.",
+			built: [
+				"Prim's algorithm on a dense graph with region rules",
+				"Insertion heuristic that places each location at its cheapest spot in the tour",
+				"Optimal tour by branch and bound, pruning permutations with an MST-based lower bound"
+			],
+			tags: ["C++", "Graphs", "MST", "TSP", "Branch and bound"]
+		},
+		{
+			title: "SillyQL In-Memory Database", order: 202403,
+			course: "EECS 281 · Data Structures and Algorithms", term: "Winter 2024", team: "Solo",
+			cats: ["algo"],
+			summary: "A command-line relational database that runs a small SQL-like language in memory.",
+			built: [
+				"CREATE, INSERT, DELETE, PRINT ... WHERE, JOIN, and GENERATE INDEX commands with error handling",
+				"Hash and binary-search-tree indexes kept in sync after inserts and deletes",
+				"Hash join between tables; comparison functors for WHERE conditions"
+			],
+			tags: ["C++", "Hash tables", "Indexes", "SQL"]
+		},
+		{
+			title: "Mine Escape Simulation", order: 202403,
+			course: "EECS 281 · Data Structures and Algorithms", term: "Winter 2024", team: "Solo",
+			cats: ["algo"],
+			summary: "Simulates a miner escaping a grid of rubble by always clearing the easiest reachable tile, with TNT that sets off chain reactions.",
+			built: [
+				"Priority queues with custom comparators and tie-breaking",
+				"TNT chain reactions handled through a second priority queue",
+				"Running median of cleared-tile difficulty with two heaps"
+			],
+			tags: ["C++", "Priority queues", "Heaps"]
+		},
+		{
+			title: "Priority Queue Library", order: 202403,
+			course: "EECS 281 · Data Structures and Algorithms", term: "Winter 2024", team: "Solo",
+			cats: ["algo"],
+			summary: "Four interchangeable priority queue implementations behind one templated interface.",
+			built: [
+				"Unordered, sorted, and binary heap priority queues",
+				"Pairing heap with meld, amortized O(log n) pop, and in-place priority updates"
+			],
+			tags: ["C++", "Templates", "Pairing heap"]
+		},
+		{
+			title: "Letterman Word Morph Search", order: 202402,
+			course: "EECS 281 · Data Structures and Algorithms", term: "Winter 2024", team: "Solo",
+			cats: ["algo"],
+			summary: "Finds a chain of dictionary words from a start word to an end word, changing, inserting, deleting, or swapping letters at each step.",
+			built: [
+				"Breadth-first or depth-first search on one deque",
+				"Dictionaries expanded from reversal, doubling, swap, and insert-each rules",
+				"Command-line options with getopt_long and error checking"
+			],
+			tags: ["C++", "BFS", "DFS"]
+		},
+
+		// ---------- EECS 280 Programming and Data Structures ----------
+		{
+			title: "Piazza Post Classifier", order: 202312,
+			course: "EECS 280 · Programming and Data Structures", term: "Fall 2023", team: "Solo",
+			cats: ["ml", "algo"],
+			summary: "Classifies course forum posts by topic with a bag-of-words naive Bayes model, built on my own binary search tree and map.",
+			built: [
+				"Templated binary search tree with an in-order iterator and a Map on top of it",
+				"Multinomial naive Bayes using log-prior and log-likelihood, with fallbacks for unseen words",
+				"Train and test driver that reads CSV and reports accuracy"
+			],
+			tags: ["C++", "Naive Bayes", "BST"]
+		},
+		{
+			title: "Templated Doubly Linked List", order: 202311,
+			course: "EECS 280 · Programming and Data Structures", term: "Fall 2023", team: "Solo",
+			cats: ["algo"],
+			summary: "A generic doubly linked list with iterators, used as the data structure behind an office hours queue web API.",
+			built: [
+				"Push and pop at both ends; insert and erase through iterators",
+				"Deep copy (copy constructor, assignment operator, destructor)",
+				"25 unit tests"
+			],
+			tags: ["C++", "Templates", "Iterators"]
+		},
+		{
+			title: "Euchre Card Game Simulator", order: 202310,
+			course: "EECS 280 · Programming and Data Structures", term: "Fall 2023", team: "Solo",
+			cats: ["games", "algo"],
+			summary: "A command-line simulation of the four-player card game Euchre, with computer and human players.",
+			built: [
+				"Card and Pack types with trump suit and bower ordering",
+				"Player interface with a rule-based computer player and a human player (polymorphism via a factory)",
+				"Game driver for dealing, making trump, tricks, and scoring; 50 unit tests"
+			],
+			tags: ["C++", "OOP", "Polymorphism"]
+		},
+		{
+			title: "Seam Carving Image Resizer", order: 202309,
+			course: "EECS 280 · Programming and Data Structures", term: "Fall 2023", team: "Solo",
+			cats: ["algo"],
+			summary: "Shrinks images by removing the least important seams of pixels, so the main content keeps its shape.",
+			built: [
+				"Energy matrix from pixel color differences",
+				"Dynamic-programming cost matrix and minimum-energy seam search",
+				"Width and height carving (height via rotation); 40 unit tests"
+			],
+			tags: ["C++", "Dynamic programming", "Image processing"]
+		}
+	];
+
+	// ---------- Rendering ----------
+	const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+	const byNewest = (a, b) => b.order - a.order;
+
+	function metaHtml(p) {
+		const parts = [`<span><i class="fas fa-graduation-cap"></i>${esc(p.course)}</span>`, `<span><i class="far fa-calendar"></i>${esc(p.term)}</span>`];
+		if (p.team) parts.push(`<span><i class="fas ${p.team === "Solo" ? "fa-user" : "fa-users"}"></i>${esc(p.team)}</span>`);
+		return `<div class="meta">${parts.join("")}</div>`;
+	}
+	const tagsHtml = p => `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+	const linksHtml = p => p.links ? `<div class="links">${p.links.map(l => `<a href="${esc(l.href)}"><i class="${esc(l.icon || "fas fa-external-link-alt")}"></i> ${esc(l.label)}</a>`).join("")}</div>` : "";
+	const catsHtml = p => `<div class="cats">${p.cats.map(c => `<span class="cat" style="--cat:${CATS[c].color}"><i class="fas ${CATS[c].icon}"></i> ${CATS[c].label}</span>`).join("")}</div>`;
+	const builtHtml = (p, open) => `<details${open ? " open" : ""}><summary>What I built</summary><ul>${p.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul></details>`;
+
+	function renderFeatured() {
+		const el = document.getElementById("featured-grid");
+		el.innerHTML = PROJECTS.filter(p => p.featured).map(p => {
+			const c = CATS[p.cats[0]];
+			const media = p.img
+				? `<div class="media"><img src="${esc(p.img)}" alt="${esc(p.title)} screenshot" loading="lazy" /></div>`
+				: `<div class="media icon" style="background:linear-gradient(135deg, ${c.color}, color-mix(in srgb, ${c.color} 55%, #000))"><i class="fas ${c.icon}" aria-hidden="true"></i></div>`;
+			return `<article class="feat">${media}<div class="body">${catsHtml(p)}<h3>${esc(p.title)}</h3>${metaHtml(p)}<p class="summary">${esc(p.summary)}</p>${tagsHtml(p)}${builtHtml(p, false)}<div class="spacer"></div>${linksHtml(p)}</div></article>`;
+		}).join("");
+	}
+
+	let activeCat = "all";
+	function renderChips() {
+		const counts = { all: PROJECTS.length };
+		PROJECTS.forEach(p => p.cats.forEach(c => counts[c] = (counts[c] || 0) + 1));
+		const entries = [["all", "All"], ...Object.entries(CATS).map(([k, v]) => [k, v.label])];
+		document.getElementById("chips").innerHTML = entries.map(([k, label]) =>
+			`<button class="chip" type="button" data-cat="${k}" aria-pressed="${k === activeCat}">${esc(label)}<span class="n">${counts[k] || 0}</span></button>`).join("");
+	}
+
+	function renderGrid() {
+		const q = document.getElementById("search").value.trim().toLowerCase();
+		const list = PROJECTS.filter(p => activeCat === "all" || p.cats.includes(activeCat))
+			.filter(p => !q || [p.title, p.summary, p.course, p.term, ...p.tags, ...p.built].join(" ").toLowerCase().includes(q))
+			.sort(byNewest);
+		document.getElementById("count").textContent = `Showing ${list.length} of ${PROJECTS.length} projects`;
+		document.getElementById("grid").innerHTML = list.length
+			? list.map(p => `<article class="card" style="--cat:${CATS[p.cats[0]].color}">${catsHtml(p)}<h3>${esc(p.title)}</h3>${metaHtml(p)}<p class="summary">${esc(p.summary)}</p>${tagsHtml(p)}${linksHtml(p)}${builtHtml(p, false)}</article>`).join("")
+			: `<p class="empty">No projects match. Try another search or filter.</p>`;
+	}
+
+	function renderStats() {
+		const langs = new Set(["C++", "Python", "Go", "C", "C#", "TypeScript"]);
+		const courses = new Set(PROJECTS.map(p => p.course.split(" · ")[0]).filter(c => /^[A-Z]+ \d+/.test(c)));
+		const stats = [
+			[PROJECTS.length, "projects"],
+			[PROJECTS.filter(p => (p.links || []).some(l => l.href.includes("itch.io"))).length, "playable games on itch.io"],
+			[courses.size, "courses represented"],
+			[langs.size, "languages used in projects"]
+		];
+		document.getElementById("stats").innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+	}
+
+	document.getElementById("chips").addEventListener("click", e => {
+		const b = e.target.closest(".chip"); if (!b) return;
+		activeCat = b.dataset.cat; renderChips(); renderGrid();
+	});
+	document.getElementById("search").addEventListener("input", renderGrid);
+	document.getElementById("year").textContent = new Date().getFullYear();
+
+	// Highlight the nav link for the section in view
+	const links = [...document.querySelectorAll(".nav ul a")];
+	const obs = new IntersectionObserver(entries => entries.forEach(en => {
+		if (en.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+	}), { rootMargin: "-40% 0px -55% 0px" });
+	["featured", "projects", "experience", "skills", "contact"].forEach(id => obs.observe(document.getElementById(id)));
+
+	renderStats(); renderFeatured(); renderChips(); renderGrid();
+	</script>
+</body>
 </html>
